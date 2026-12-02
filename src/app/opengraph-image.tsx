@@ -74,7 +74,7 @@ export default function OpengraphImage() {
             color: '#C4B5FD',
           }}
         >
-          Laravel PHP / Laravel Rust
+          Laravel PHP / Laravel Rust / Laravel Go
         </div>
       </div>
     ),

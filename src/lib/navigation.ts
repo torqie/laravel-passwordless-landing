@@ -1,6 +1,7 @@
 export const editions = {
   php: { label: 'PHP', docs: '/php' },
   rust: { label: 'Rust', docs: '/rust' },
+  go: { label: 'Go', docs: '/go' },
 } as const
 
 export type Edition = keyof typeof editions
@@ -89,15 +90,41 @@ const rustNavigation = [
   },
 ]
 
-export const navigation = { php: phpNavigation, rust: rustNavigation }
+const goNavigation = [
+  {
+    title: 'Introduction',
+    links: [
+      { title: 'Getting started', href: '/go' },
+      { title: 'Installation', href: '/go/installation' },
+    ],
+  },
+  {
+    title: 'Sign-in flows',
+    links: [
+      { title: 'Magic links', href: '/go/magic-links' },
+      { title: 'Login codes', href: '/go/login-codes' },
+    ],
+  },
+  {
+    title: 'Configuration',
+    links: [
+      { title: 'Configuration', href: '/go/configuration' },
+      { title: 'JSON API', href: '/go/json-api' },
+    ],
+  },
+]
+
+export const navigation = {
+  php: phpNavigation,
+  rust: rustNavigation,
+  go: goNavigation,
+}
 
 export function getEdition(pathname: string): Edition | undefined {
-  if (pathname === editions.rust.docs || pathname.startsWith('/rust/')) {
-    return 'rust'
-  }
-  if (pathname === editions.php.docs || pathname.startsWith('/php/')) {
-    return 'php'
-  }
+  return (Object.keys(editions) as Edition[]).find((edition) => {
+    const { docs } = editions[edition]
+    return pathname === docs || pathname.startsWith(`${docs}/`)
+  })
 }
 
 export function getEditionHref(pathname: string, target: Edition) {
@@ -106,8 +133,12 @@ export function getEditionHref(pathname: string, target: Edition) {
   if (current === target) return pathname
 
   let slug = pathname.slice(editions[current].docs.length)
-  if (current === 'php' && slug === '/fluent-api') slug = '/api'
-  if (current === 'rust' && slug === '/api') slug = '/fluent-api'
+  if (current === 'php' && target === 'rust' && slug === '/fluent-api') {
+    slug = '/api'
+  }
+  if (current === 'rust' && target === 'php' && slug === '/api') {
+    slug = '/fluent-api'
+  }
 
   const equivalent = editions[target].docs + slug
   return navigation[target].some(({ links }) =>

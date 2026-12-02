@@ -53,7 +53,9 @@ function Header() {
           <Logo className="hidden text-slate-900 lg:flex dark:text-sky-100" />
         </Link>
       </div>
-      <EditionSwitcher />
+      <div className="hidden min-[380px]:block">
+        <EditionSwitcher />
+      </div>
       <div className="flex items-center gap-3 sm:gap-5">
         <Search />
         <ThemeSelector className="relative z-10" />
@@ -86,10 +88,18 @@ function Header() {
             </MenuItem>
             <MenuItem>
               <a
-                href={site.rustCrate}
+                href={site.rustRepository}
                 className="block rounded-lg px-3 py-2 text-slate-700 data-focus:bg-slate-100 data-focus:text-slate-950 dark:text-slate-200 dark:data-focus:bg-slate-700 dark:data-focus:text-white"
               >
-                Rust on crates.io
+                Rust on GitHub
+              </a>
+            </MenuItem>
+            <MenuItem>
+              <a
+                href={site.goRepository}
+                className="block rounded-lg px-3 py-2 text-slate-700 data-focus:bg-slate-100 data-focus:text-slate-950 dark:text-slate-200 dark:data-focus:bg-slate-700 dark:data-focus:text-white"
+              >
+                Go on GitHub
               </a>
             </MenuItem>
           </MenuItems>

@@ -55,12 +55,20 @@
   --docs-accent: #9a3412;
 }
 
+[data-edition='go'] {
+  --docs-accent: #0e7490;
+}
+
 .dark [data-edition] {
   --docs-accent: #c4b5fd;
 }
 
 .dark [data-edition='rust'] {
   --docs-accent: #fdba74;
+}
+
+.dark [data-edition='go'] {
+  --docs-accent: #67e8f9;
 }
 
 .docs-table {

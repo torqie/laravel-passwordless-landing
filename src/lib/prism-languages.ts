@@ -6,6 +6,7 @@ import { Prism } from 'prism-react-renderer'
 require('prismjs/components/prism-markup-templating')
 require('prismjs/components/prism-php')
 require('prismjs/components/prism-rust')
+require('prismjs/components/prism-go')
 require('prismjs/components/prism-toml')
 require('prismjs/components/prism-bash')
 require('prismjs/components/prism-ini')

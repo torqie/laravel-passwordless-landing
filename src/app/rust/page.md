@@ -17,7 +17,7 @@ Laravel Rust Passwordless adds email sign-in to an existing Laravel Rust app. It
 
 ## Quick start
 
-Install [Laravel Rust Passwordless from crates.io](https://crates.io/crates/laravel-rust-passwordless) in your Laravel Rust app.
+Install [Laravel Rust Passwordless from crates.io](https://crates.io/crates/laravel-rust-passwordless) in your Laravel Rust app. The [source and releases are on GitHub](https://github.com/torqie/laravel-rust-passwordless).
 
 ```bash
 cargo add laravel-rust-passwordless

@@ -54,7 +54,7 @@ export default function withSearch(nextConfig = {}) {
             let pagesDir = path.resolve('./src/app')
             this.addContextDependency(pagesDir)
 
-            let files = glob.sync(['php/**/page.md', 'rust/**/page.md'], {
+            let files = glob.sync(['php/**/page.md', 'rust/**/page.md', 'go/**/page.md'], {
               cwd: pagesDir,
             })
             let data = files.map((file) => {
@@ -101,7 +101,7 @@ export default function withSearch(nextConfig = {}) {
                 })
               }
 
-              const indexes = { all: createIndex(), php: createIndex(), rust: createIndex() }
+              const indexes = { all: createIndex(), php: createIndex(), rust: createIndex(), go: createIndex() }
               let data = ${JSON.stringify(data)}
 
               for (let { url, edition, sections } of data) {

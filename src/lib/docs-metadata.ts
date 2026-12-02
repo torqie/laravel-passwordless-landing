@@ -4,7 +4,7 @@ import path from 'node:path'
 import { type Metadata } from 'next'
 import yaml from 'js-yaml'
 
-import { type Edition } from '@/lib/navigation'
+import { editions, type Edition } from '@/lib/navigation'
 import { site } from '@/lib/site'
 
 type Frontmatter = {
@@ -29,7 +29,7 @@ export function docsMetadata(slug = '', edition: Edition = 'php'): Metadata {
   let metadata = frontmatter.nextjs?.metadata ?? {}
   let title =
     typeof metadata.title === 'string' ? metadata.title : frontmatter.title
-  const label = edition === 'php' ? 'PHP' : 'Rust'
+  const { label } = editions[edition]
   const editionTitle = title ? `${title} · ${label}` : `${label} docs`
   const url = slug ? `/${edition}/${slug}` : `/${edition}`
   let description = metadata.description ?? site.description

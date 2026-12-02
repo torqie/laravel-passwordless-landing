@@ -22,6 +22,7 @@ const stacks = [
     installLabel: 'PHP installation',
     registry: 'Packagist',
     registryUrl: `https://packagist.org/packages/${site.package}`,
+    repository: site.repository,
     mark: 'PHP',
     accent:
       'bg-violet-100 text-violet-800 dark:bg-violet-500/20 dark:text-violet-200',
@@ -35,9 +36,24 @@ const stacks = [
     installLabel: 'Rust installation',
     registry: 'crates.io',
     registryUrl: site.rustCrate,
+    repository: site.rustRepository,
     mark: 'Rust',
     accent:
       'bg-orange-100 text-orange-900 dark:bg-orange-500/20 dark:text-orange-200',
+  },
+  {
+    name: 'Laravel Go',
+    description:
+      'Add a module to your Laravel Go app. It includes HTML sign-in forms and JSON endpoints for a standalone frontend.',
+    docs: '/go',
+    installation: '/go/installation',
+    installLabel: 'Go installation',
+    registry: 'pkg.go.dev',
+    registryUrl: site.goPackage,
+    repository: site.goRepository,
+    mark: 'Go',
+    accent:
+      'bg-cyan-100 text-cyan-900 dark:bg-cyan-500/20 dark:text-cyan-200',
   },
 ]
 
@@ -58,7 +74,7 @@ export default async function HomePage() {
         >
           Choose your Laravel stack
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
           {stacks.map((stack) => (
             <article
               key={stack.name}
@@ -97,6 +113,13 @@ export default async function HomePage() {
                 >
                   {stack.registry}
                 </a>
+                <a
+                  href={stack.repository}
+                  aria-label={`${stack.name} on GitHub`}
+                  className="text-slate-600 underline decoration-slate-300 underline-offset-4 hover:decoration-current dark:text-slate-300 dark:decoration-slate-600"
+                >
+                  GitHub
+                </a>
               </div>
               {stack.mark === 'PHP' && <HeroStats stats={stats} />}
             </article>
@@ -121,7 +144,7 @@ export default async function HomePage() {
                 title: 'Magic links',
                 slug: 'magic-links',
                 description:
-                  'Users open an emailed link to sign in. The Rust flow goes straight to sign-in in the requesting browser and asks for confirmation in a different browser.',
+                  'Users open an emailed link to sign in. Rust asks for confirmation in a different browser, and Go asks for confirmation every time.',
               },
               {
                 title: 'Login codes',
@@ -140,7 +163,7 @@ export default async function HomePage() {
                 <p className="mt-2 text-base leading-7 text-slate-600 dark:text-slate-300">
                   {flow.description}
                 </p>
-                <div className="mt-4 flex gap-4 text-sm font-semibold">
+                <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
                   <Link
                     href={`/php/${flow.slug}`}
                     className="text-violet-800 underline decoration-violet-300 underline-offset-4 hover:decoration-current dark:text-violet-300"
@@ -156,6 +179,16 @@ export default async function HomePage() {
                     className="text-orange-900 underline decoration-orange-300 underline-offset-4 hover:decoration-current dark:text-orange-300"
                   >
                     Rust guide
+                    <span className="sr-only">
+                      {' '}
+                      for {flow.title.toLowerCase()}
+                    </span>
+                  </Link>
+                  <Link
+                    href={`/go/${flow.slug}`}
+                    className="text-cyan-900 underline decoration-cyan-300 underline-offset-4 hover:decoration-current dark:text-cyan-300"
+                  >
+                    Go guide
                     <span className="sr-only">
                       {' '}
                       for {flow.title.toLowerCase()}

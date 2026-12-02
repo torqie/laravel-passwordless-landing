@@ -78,7 +78,7 @@ function useAutocomplete({
       id,
       placeholder: edition
         ? `Search ${editions[edition].label} docs…`
-        : 'Search PHP and Rust docs…',
+        : 'Search all docs…',
       defaultActiveItemId: 0,
       onStateChange({ state }) {
         setAutocompleteState(state)

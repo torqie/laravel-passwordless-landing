@@ -6,24 +6,25 @@ import clsx from 'clsx'
 
 import { Fence } from '@/components/Fence'
 import { editions, type Edition } from '@/lib/navigation'
+import { site } from '@/lib/site'
 
 const examples = {
   php: {
-    file: 'Terminal',
-    language: 'bash',
     code: 'composer require torqie/laravel-passwordless\nphp artisan passwordless:install',
     note: 'The install wizard configures routes, migrations, and email.',
+    activeStyle: 'bg-violet-400/20 text-violet-200',
   },
   rust: {
-    file: 'Terminal',
-    language: 'bash',
     code: 'cargo add laravel-rust-passwordless',
     note: 'Install the crate, then register its service provider.',
+    activeStyle: 'bg-orange-400/20 text-orange-200',
   },
-} satisfies Record<
-  Edition,
-  { file: string; language: string; code: string; note: string }
->
+  go: {
+    code: site.goInstall,
+    note: 'Add the module, then register it in your Laravel app.',
+    activeStyle: 'bg-cyan-400/20 text-cyan-200',
+  },
+} satisfies Record<Edition, { code: string; note: string; activeStyle: string }>
 
 export function Hero() {
   const [edition, setEdition] = useState<Edition>('php')
@@ -48,7 +49,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-[76rem] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_0.96fr] lg:gap-14 lg:py-22">
         <div>
           <p className="text-sm font-semibold text-violet-800 dark:text-violet-300">
-            Open-source authentication for PHP and Rust
+            Open-source authentication for PHP, Rust, and Go
           </p>
           <h1 className="mt-5 max-w-[13ch] font-display text-[clamp(2.65rem,7vw,5.25rem)] leading-[1.04] font-semibold tracking-[-0.065em] text-slate-950 dark:text-white">
             Passwordless <span className="whitespace-nowrap">sign-in</span> for{' '}
@@ -58,7 +59,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-md text-lg leading-8 text-slate-600 dark:text-slate-300">
             Let users sign in with an emailed magic link or a one-time code.
-            Both packages work with your Laravel session.
+            Use your Laravel app’s existing session.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -72,6 +73,12 @@ export function Hero() {
               className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-orange-400 hover:text-orange-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-orange-400 dark:hover:text-orange-200"
             >
               Read the Rust docs
+            </Link>
+            <Link
+              href="/go"
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-cyan-500 hover:text-cyan-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-cyan-400 dark:hover:text-cyan-200"
+            >
+              Read the Go docs
             </Link>
           </div>
         </div>
@@ -97,9 +104,7 @@ export function Hero() {
                     'rounded-sm px-3 py-1 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-violet-300',
                     edition !== option
                       ? 'text-slate-400 hover:text-white'
-                      : option === 'php'
-                        ? 'bg-violet-400/20 text-violet-200'
-                        : 'bg-orange-400/20 text-orange-200',
+                      : examples[option].activeStyle,
                   )}
                 >
                   {editions[option].label}
@@ -111,7 +116,7 @@ export function Hero() {
             <div className="overflow-hidden rounded-lg border border-white/10 bg-black/18">
               <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2">
                 <span className="font-mono text-sm text-slate-300">
-                  {example.file}
+                  Terminal
                 </span>
                 <button
                   type="button"
@@ -128,7 +133,7 @@ export function Hero() {
                 data-install-example={edition}
                 className="min-h-37 px-3.5 py-4 font-mono text-sm leading-7 text-slate-200 [&_pre]:wrap-anywhere [&_pre]:whitespace-pre-wrap"
               >
-                <Fence language={example.language}>{example.code}</Fence>
+                <Fence language="bash">{example.code}</Fence>
               </div>
             </div>
             <p className="mt-4 text-sm leading-6 text-slate-300">
