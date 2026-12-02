@@ -34,7 +34,7 @@ const stacks = [
     installation: '/rust/installation',
     installLabel: 'Rust installation',
     registry: 'crates.io',
-    registryUrl: 'https://crates.io/crates/laravel-rust-passwordless',
+    registryUrl: site.rustCrate,
     mark: 'Rust',
     accent:
       'bg-orange-100 text-orange-900 dark:bg-orange-500/20 dark:text-orange-200',

@@ -1,12 +1,31 @@
 ---
-title: Magic links
+title: Add magic link login to Laravel
 nextjs:
   metadata:
-    title: Magic links
-    description: A signed, time-limited URL emailed to the user. Click it and you are signed in.
+    title: Laravel magic link login
+    description: Add email magic link login to an existing Laravel app with Composer, a Blade link, and signed, single-use login URLs.
 ---
 
-The user submits their email, receives a signed URL, clicks it, and is signed in. No form to fill in on the way back. {% .lead %}
+Use `torqie/laravel-passwordless` to add magic link login to an existing Laravel app. Users submit their email address and open a signed, single-use link to start a session. {% .lead %}
+
+## Quick start
+
+Use PHP 8.3 or later with Laravel 12 (12.61.1 or later) or Laravel 13 (13.12.0 or later). Configure Laravel's mail transport before testing email delivery.
+
+```bash
+composer require torqie/laravel-passwordless
+php artisan passwordless:install
+```
+
+Enable magic links in the wizard, run the package migrations, then [add the `HasPasswordlessAuth` trait](/php/installation#add-the-trait-to-your-user-model) to your user model. Add the following Blade link to your existing login page.
+
+```blade
+<a href="{{ route('passwordless.magic-link.request') }}">Sign in with a magic link</a>
+```
+
+Open the form while signed out, enter the email of an existing account, and click the link in its inbox. By default, a successful sign-in takes you to `/dashboard`.
+
+You can keep your password login alongside magic links. The package adds its own routes, forms, and email template, throttles requests, and signs the user in through your configured Laravel guard.
 
 ---
 
@@ -33,12 +52,6 @@ $url = LaravelPasswordless::for($user)->sendMagicLink();
 ```
 
 This generates the token, notifies the user, fires `MagicLinkSent`, and returns the fully-signed URL. You usually do not need the return value — it is there for tests and for cases where you want to deliver the link over something other than email.
-
-Or just link a user at the built-in form and let the package handle it:
-
-```blade
-<a href="{{ route('passwordless.magic-link.request') }}">Sign in with a magic link</a>
-```
 
 ---
 

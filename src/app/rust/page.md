@@ -2,6 +2,7 @@
 title: Getting started
 nextjs:
   metadata:
+    title: Passwordless authentication for Laravel Rust
     description: Add emailed magic links and one-time login codes to a Laravel Rust application.
 ---
 
@@ -14,7 +15,7 @@ Laravel Rust Passwordless adds email sign-in to an existing Laravel Rust app. It
 {% quick-link title="Configuration" icon="theming" href="/rust/configuration" description="Set time limits, enable flows, and choose redirect paths." /%}
 {% /quick-links %}
 
-## Install the crate
+## Quick start
 
 Install [Laravel Rust Passwordless from crates.io](https://crates.io/crates/laravel-rust-passwordless) in your Laravel Rust app.
 
@@ -22,7 +23,9 @@ Install [Laravel Rust Passwordless from crates.io](https://crates.io/crates/lara
 cargo add laravel-rust-passwordless
 ```
 
-Follow the [installation guide](/rust/installation) to register the service provider and run the migrations.
+Follow the [installation guide](/rust/installation) to register the service provider with your user lookup, configure mail, and run the migrations.
+
+Start your app and open `/auth/magic-link` or `/auth/code` while signed out. Submit the email address of an existing user. Open the emailed link in the browser that requested it, or enter the emailed code in the verification form. Both flows sign in through your app's session guard.
 
 ## What the crate includes
 

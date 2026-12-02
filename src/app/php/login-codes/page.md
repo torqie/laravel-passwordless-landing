@@ -1,12 +1,31 @@
 ---
-title: Login codes
+title: Add email OTP login to Laravel
 nextjs:
   metadata:
-    title: Login codes
-    description: A short one-time code emailed to the user and typed into a verify form. Salted, hashed, single-use.
+    title: Laravel email OTP login
+    description: Add one-time email codes to an existing Laravel app with Composer, a Blade link, and built-in code verification.
 ---
 
-The user submits their email, receives a short code, and types it into a verify form. Useful whenever the sign-in device is not the device reading the mail. {% .lead %}
+Use `torqie/laravel-passwordless` to add one-time password (OTP) login by email to an existing Laravel app. Users enter the code from their inbox on the sign-in device, which works even when they read email on a different device. {% .lead %}
+
+## Quick start
+
+Use PHP 8.3 or later with Laravel 12 (12.61.1 or later) or Laravel 13 (13.12.0 or later). Configure Laravel's mail transport before testing email delivery.
+
+```bash
+composer require torqie/laravel-passwordless
+php artisan passwordless:install
+```
+
+Enable login codes in the wizard, run the package migrations, then [add the `HasPasswordlessAuth` trait](/php/installation#add-the-trait-to-your-user-model) to your user model. Add the following Blade link to your existing login page.
+
+```blade
+<a href="{{ route('passwordless.login-code.request') }}">Sign in with a code</a>
+```
+
+Open the form while signed out, request a code for an existing account, and enter the six-digit code from its inbox. By default, a successful sign-in takes you to `/dashboard`.
+
+You can keep your password login alongside email codes. The package supplies the request and verification forms, sends the email, throttles attempts, and signs the user in through your configured Laravel guard.
 
 ---
 
@@ -30,12 +49,6 @@ $code = LaravelPasswordless::for($user)->sendLoginCode();
 ```
 
 Generates the code, notifies the user, fires `LoginCodeSent`, and returns the plain-text code. The return value exists for tests and for delivering over a channel other than email — do not log it.
-
-Or link at the built-in form:
-
-```blade
-<a href="{{ route('passwordless.login-code.request') }}">Sign in with a code</a>
-```
 
 ---
 

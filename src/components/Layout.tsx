@@ -1,5 +1,6 @@
 'use client'
 
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -56,13 +57,43 @@ function Header() {
       <div className="flex items-center gap-3 sm:gap-5">
         <Search />
         <ThemeSelector className="relative z-10" />
-        <Link
-          href={site.repository}
-          className="group hidden sm:block"
-          aria-label="PHP package on GitHub"
-        >
-          <GitHubIcon className="h-6 w-6 fill-slate-400 group-hover:fill-slate-500 dark:group-hover:fill-slate-300" />
-        </Link>
+        <Menu as="div" className="relative">
+          <MenuButton
+            aria-label="Package source links"
+            className="flex h-8 items-center gap-1 rounded-md text-slate-500 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:text-slate-400 dark:hover:text-slate-200"
+          >
+            <GitHubIcon className="h-5 w-5 fill-current" />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="h-3.5 w-3.5 fill-none stroke-current"
+            >
+              <path
+                d="m4 6 4 4 4-4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </MenuButton>
+          <MenuItems className="absolute top-full right-0 z-20 mt-2 w-44 rounded-xl bg-white p-1.5 text-sm font-medium shadow-md ring-1 ring-black/5 focus:outline-none dark:bg-slate-800 dark:ring-white/10">
+            <MenuItem>
+              <a
+                href={site.repository}
+                className="block rounded-lg px-3 py-2 text-slate-700 data-focus:bg-slate-100 data-focus:text-slate-950 dark:text-slate-200 dark:data-focus:bg-slate-700 dark:data-focus:text-white"
+              >
+                PHP on GitHub
+              </a>
+            </MenuItem>
+            <MenuItem>
+              <a
+                href={site.rustCrate}
+                className="block rounded-lg px-3 py-2 text-slate-700 data-focus:bg-slate-100 data-focus:text-slate-950 dark:text-slate-200 dark:data-focus:bg-slate-700 dark:data-focus:text-white"
+              >
+                Rust on crates.io
+              </a>
+            </MenuItem>
+          </MenuItems>
+        </Menu>
       </div>
     </header>
   )
