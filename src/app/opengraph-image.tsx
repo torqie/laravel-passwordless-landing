@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           justifyContent: 'center',
           backgroundColor: '#0F172A',
           backgroundImage:
-            'radial-gradient(circle at 78% 22%, rgba(56,189,248,0.22), transparent 55%)',
+            'radial-gradient(circle at 78% 22%, rgba(167,139,250,0.27), transparent 55%)',
           padding: '80px 90px',
         }}
       >
@@ -51,7 +51,7 @@ export default function OpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          No passwords. Just a link or a code.
+          Passwordless sign-in for Laravel.
         </div>
 
         <div
@@ -63,7 +63,7 @@ export default function OpengraphImage() {
             color: '#94A3B8',
           }}
         >
-          Magic link and one-time code authentication for Laravel.
+          Emailed magic links and one-time login codes.
         </div>
 
         <div
@@ -71,10 +71,10 @@ export default function OpengraphImage() {
             display: 'flex',
             marginTop: 56,
             fontSize: 28,
-            color: '#38BDF8',
+            color: '#C4B5FD',
           }}
         >
-          composer require torqie/laravel-passwordless
+          Laravel PHP / Laravel Rust
         </div>
       </div>
     ),

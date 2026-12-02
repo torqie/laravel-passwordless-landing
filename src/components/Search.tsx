@@ -21,7 +21,12 @@ import {
 import { Dialog, DialogPanel } from '@headlessui/react'
 import clsx from 'clsx'
 
-import { navigation } from '@/lib/navigation'
+import {
+  editions,
+  getEdition,
+  navigation,
+  type Edition,
+} from '@/lib/navigation'
 import { type Result } from '@/markdoc/search.mjs'
 
 type EmptyObject = Record<string, never>
@@ -43,7 +48,9 @@ function SearchIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 function useAutocomplete({
   close,
+  edition,
 }: {
+  edition?: Edition
   close: (autocomplete: Autocomplete) => void
 }) {
   let id = useId()
@@ -57,14 +64,8 @@ function useAutocomplete({
       return
     }
 
+    close(autocomplete)
     router.push(itemUrl)
-
-    if (
-      itemUrl ===
-      window.location.pathname + window.location.search + window.location.hash
-    ) {
-      close(autocomplete)
-    }
   }
 
   let [autocomplete] = useState<Autocomplete>(() =>
@@ -75,7 +76,9 @@ function useAutocomplete({
       React.KeyboardEvent
     >({
       id,
-      placeholder: 'Find something...',
+      placeholder: edition
+        ? `Search ${editions[edition].label} docs…`
+        : 'Search PHP and Rust docs…',
       defaultActiveItemId: 0,
       onStateChange({ state }) {
         setAutocompleteState(state)
@@ -92,7 +95,7 @@ function useAutocomplete({
             {
               sourceId: 'documentation',
               getItems() {
-                return search(query, { limit: 5 })
+                return search(query, { limit: 6 }, edition)
               },
               getItemUrl({ item }) {
                 return item.url
@@ -161,12 +164,18 @@ function SearchResult({
 }) {
   let id = useId()
 
-  let sectionTitle = navigation.find((section) =>
-    section.links.find((link) => link.href === result.url.split('#')[0]),
-  )?.title
-  let hierarchy = [sectionTitle, result.pageTitle].filter(
-    (x): x is string => typeof x === 'string',
-  )
+  const pagePath = result.url.split('#')[0]
+  const edition = getEdition(pagePath)
+  const sectionTitle = edition
+    ? navigation[edition].find(({ links }) =>
+        links.some(({ href }) => href === pagePath),
+      )?.title
+    : undefined
+  const hierarchy = [
+    edition && editions[edition].label,
+    sectionTitle,
+    result.pageTitle,
+  ].filter((x): x is string => typeof x === 'string')
 
   return (
     <li
@@ -315,8 +324,10 @@ function SearchDialog({
   open,
   setOpen,
   className,
+  edition,
 }: {
   open: boolean
+  edition?: Edition
   setOpen: (open: boolean) => void
   className?: string
 }) {
@@ -333,6 +344,7 @@ function SearchDialog({
   )
 
   let { autocomplete, autocompleteState } = useAutocomplete({
+    edition,
     close() {
       close(autocomplete)
     },
@@ -365,6 +377,9 @@ function SearchDialog({
       <Dialog
         open={open}
         onClose={() => close(autocomplete)}
+        aria-label={
+          edition ? `Search ${editions[edition].label} docs` : 'Search docs'
+        }
         className={clsx('fixed inset-0 z-50', className)}
       >
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm" />
@@ -432,6 +447,7 @@ function useSearchProps() {
 }
 
 export function Search() {
+  const edition = getEdition(usePathname())
   let [modifierKey, setModifierKey] = useState<string>()
   let { buttonProps, dialogProps } = useSearchProps()
 
@@ -446,12 +462,12 @@ export function Search() {
     <>
       <button
         type="button"
-        className="group flex h-6 w-6 items-center justify-center sm:justify-start md:h-auto md:w-80 md:flex-none md:rounded-lg md:py-2.5 md:pr-3.5 md:pl-4 md:text-sm md:ring-1 md:ring-slate-200 md:hover:ring-slate-300 lg:w-96 dark:md:bg-slate-800/75 dark:md:ring-white/5 dark:md:ring-inset dark:md:hover:bg-slate-700/40 dark:md:hover:ring-slate-500"
+        className="group flex h-6 w-6 items-center justify-center sm:justify-start md:h-auto md:w-52 md:flex-none md:rounded-lg md:py-2.5 md:pr-3.5 md:pl-4 md:text-sm md:ring-1 md:ring-slate-200 md:hover:ring-slate-300 xl:w-60 dark:md:bg-slate-800/75 dark:md:ring-white/5 dark:md:ring-inset dark:md:hover:bg-slate-700/40 dark:md:hover:ring-slate-500"
         {...buttonProps}
       >
         <SearchIcon className="h-5 w-5 flex-none fill-slate-400 group-hover:fill-slate-500 md:group-hover:fill-slate-400 dark:fill-slate-500" />
         <span className="sr-only md:not-sr-only md:ml-2 md:text-slate-500 md:dark:text-slate-400">
-          Search docs
+          {edition ? `Search ${editions[edition].label} docs` : 'Search docs'}
         </span>
         {modifierKey && (
           <kbd className="ml-auto hidden font-medium text-slate-400 md:block dark:text-slate-500">
@@ -460,7 +476,7 @@ export function Search() {
           </kbd>
         )}
       </button>
-      <SearchDialog {...dialogProps} />
+      <SearchDialog key={edition ?? 'all'} edition={edition} {...dialogProps} />
     </>
   )
 }

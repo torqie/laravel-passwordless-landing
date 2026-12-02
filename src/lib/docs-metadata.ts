@@ -4,6 +4,7 @@ import path from 'node:path'
 import { type Metadata } from 'next'
 import yaml from 'js-yaml'
 
+import { type Edition } from '@/lib/navigation'
 import { site } from '@/lib/site'
 
 type Frontmatter = {
@@ -17,9 +18,9 @@ type Frontmatter = {
  * gets a passthrough layout that reads its own page's frontmatter instead.
  * Without this every page inherits the site title and description verbatim.
  */
-export function docsMetadata(slug: string): Metadata {
+export function docsMetadata(slug = '', edition: Edition = 'php'): Metadata {
   let source = fs.readFileSync(
-    path.join(process.cwd(), 'src/app/docs', slug, 'page.md'),
+    path.join(process.cwd(), 'src/app', edition, slug, 'page.md'),
     'utf8',
   )
 
@@ -28,19 +29,24 @@ export function docsMetadata(slug: string): Metadata {
   let metadata = frontmatter.nextjs?.metadata ?? {}
   let title =
     typeof metadata.title === 'string' ? metadata.title : frontmatter.title
-  let description = metadata.description ?? undefined
+  const label = edition === 'php' ? 'PHP' : 'Rust'
+  const editionTitle = title ? `${title} · ${label}` : `${label} docs`
+  const url = slug ? `/${edition}/${slug}` : `/${edition}`
+  let description = metadata.description ?? site.description
 
   // Social cards inherit wholesale from the root layout, so a page that only
   // sets `title` would still share the home page's card. Derive them here.
   let shared = {
-    title: title ? `${title} - ${site.name}` : site.title,
-    description: description ?? site.description,
+    title: `${editionTitle} - ${site.name}`,
+    description,
   }
 
   return {
     ...metadata,
-    title: title ?? undefined,
-    openGraph: { ...shared, ...metadata.openGraph },
+    title: { absolute: shared.title },
+    description,
+    alternates: { canonical: url, ...metadata.alternates },
+    openGraph: { ...shared, url, ...metadata.openGraph },
     twitter: { ...shared, ...metadata.twitter },
   }
 }

@@ -62,7 +62,7 @@ export function TableOfContents({
   }
 
   return (
-    <div className="hidden xl:sticky xl:top-19 xl:-mr-6 xl:block xl:h-[calc(100vh-4.75rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6">
+    <div className="hidden xl:sticky xl:top-17 xl:-mr-6 xl:block xl:h-[calc(100dvh-4.25rem)] xl:flex-none xl:overflow-y-auto xl:py-10 xl:pr-6">
       <nav aria-labelledby="on-this-page-title" className="w-56">
         {tableOfContents.length > 0 && (
           <>
@@ -80,7 +80,7 @@ export function TableOfContents({
                       href={`#${section.id}`}
                       className={clsx(
                         isActive(section)
-                          ? 'text-sky-500'
+                          ? 'text-(--docs-accent)'
                           : 'font-normal text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300',
                       )}
                     >
@@ -98,7 +98,7 @@ export function TableOfContents({
                             href={`#${subSection.id}`}
                             className={
                               isActive(subSection)
-                                ? 'text-sky-500'
+                                ? 'text-(--docs-accent)'
                                 : 'hover:text-slate-600 dark:hover:text-slate-300'
                             }
                           >

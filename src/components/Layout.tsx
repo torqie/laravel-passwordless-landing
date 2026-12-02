@@ -5,12 +5,13 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
-import { Hero } from '@/components/Hero'
+import { EditionSwitcher } from '@/components/EditionSwitcher'
 import { Logo, Logomark } from '@/components/Logo'
 import { MobileNavigation } from '@/components/MobileNavigation'
 import { Navigation } from '@/components/Navigation'
 import { Search } from '@/components/Search'
-import { type ProjectStats } from '@/lib/stats'
+import { getEdition } from '@/lib/navigation'
+import { site } from '@/lib/site'
 import { ThemeSelector } from '@/components/ThemeSelector'
 
 function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -38,30 +39,27 @@ function Header() {
   return (
     <header
       className={clsx(
-        'sticky top-0 z-50 flex flex-none flex-wrap items-center justify-between bg-white px-4 py-5 shadow-md shadow-slate-900/5 transition duration-500 sm:px-6 lg:px-8 dark:shadow-none',
-        isScrolled
-          ? 'dark:bg-slate-900/95 dark:backdrop-blur-sm dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75'
-          : 'dark:bg-transparent',
+        'sticky top-0 z-40 flex h-17 flex-none items-center justify-between gap-3 border-b border-slate-200/80 bg-white px-4 sm:gap-5 sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-950',
+        isScrolled && 'shadow-sm shadow-slate-900/5 dark:shadow-none',
       )}
     >
-      <div className="mr-6 flex lg:hidden">
-        <MobileNavigation />
-      </div>
-      <div className="relative flex grow basis-0 items-center">
-        <Link href="/" aria-label="Home page">
-          <Logomark className="h-9 w-9 lg:hidden" />
-          <Logo className="hidden text-slate-700 lg:flex dark:text-sky-100" />
+      <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex lg:hidden">
+          <MobileNavigation />
+        </div>
+        <Link href="/" aria-label="Laravel Passwordless home">
+          <Logomark className="h-8 w-8 lg:hidden" />
+          <Logo className="hidden text-slate-900 lg:flex dark:text-sky-100" />
         </Link>
       </div>
-      <div className="-my-5 mr-6 sm:mr-8 md:mr-0">
+      <EditionSwitcher />
+      <div className="flex items-center gap-3 sm:gap-5">
         <Search />
-      </div>
-      <div className="relative flex basis-0 justify-end gap-6 sm:gap-8 md:grow">
         <ThemeSelector className="relative z-10" />
         <Link
-          href="https://github.com/torqie/laravel-passwordless"
-          className="group"
-          aria-label="GitHub"
+          href={site.repository}
+          className="group hidden sm:block"
+          aria-label="PHP package on GitHub"
         >
           <GitHubIcon className="h-6 w-6 fill-slate-400 group-hover:fill-slate-500 dark:group-hover:fill-slate-300" />
         </Link>
@@ -70,33 +68,39 @@ function Header() {
   )
 }
 
-export function Layout({
-  children,
-  stats,
-}: {
-  children: React.ReactNode
-  stats: ProjectStats
-}) {
-  let pathname = usePathname()
-  let isHomePage = pathname === '/'
+export function Layout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+  const edition = getEdition(pathname)
 
   return (
-    <div className="flex w-full flex-col">
+    <div className="flex w-full flex-col" data-edition={edition}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-950"
+      >
+        Skip to content
+      </a>
       <Header />
 
-      {isHomePage && <Hero stats={stats} />}
-
-      <div className="relative mx-auto flex w-full max-w-8xl flex-auto justify-center sm:px-2 lg:px-8 xl:px-12">
-        <div className="hidden lg:relative lg:block lg:flex-none">
-          <div className="absolute inset-y-0 right-0 w-[50vw] bg-slate-50 dark:hidden" />
-          <div className="absolute top-16 right-0 bottom-0 hidden h-12 w-px bg-linear-to-t from-slate-800 dark:block" />
-          <div className="absolute top-28 right-0 bottom-0 hidden w-px bg-slate-800 dark:block" />
-          <div className="sticky top-19 -ml-0.5 h-[calc(100vh-4.75rem)] w-64 overflow-x-hidden overflow-y-auto py-16 pr-8 pl-0.5 xl:w-72 xl:pr-16">
-            <Navigation />
-          </div>
+      {pathname === '/' ? (
+        children
+      ) : (
+        <div className="relative mx-auto flex w-full max-w-8xl flex-auto sm:px-2 lg:px-8 xl:px-12">
+          {edition && (
+            <aside className="hidden flex-none border-r border-slate-200 lg:block dark:border-slate-800">
+              <div className="sticky top-17 h-[calc(100dvh-4.25rem)] w-56 overflow-y-auto py-10 pr-6 pl-1 xl:w-64 xl:pr-9">
+                <Navigation />
+              </div>
+            </aside>
+          )}
+          <main
+            id="main-content"
+            className="flex min-w-0 flex-1 justify-center"
+          >
+            {children}
+          </main>
         </div>
-        {children}
-      </div>
+      )}
     </div>
   )
 }

@@ -1,9 +1,9 @@
 export const site = {
   url: 'https://laravelpasswordless.com',
   name: 'Laravel Passwordless',
-  title: 'Laravel Passwordless - No passwords. Just a link or a code.',
+  title: 'Laravel Passwordless — PHP and Rust',
   description:
-    'Drop-in magic link and one-time code authentication for Laravel. Routes, views, emails and rate limiting included — and every piece of it swappable.',
+    'Add emailed magic links and one-time login codes to Laravel applications in PHP or Rust.',
   repository: 'https://github.com/torqie/laravel-passwordless',
   // vendor/name — used for both the Packagist and GitHub API lookups.
   package: 'torqie/laravel-passwordless',

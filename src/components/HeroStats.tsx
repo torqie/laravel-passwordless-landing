@@ -59,10 +59,10 @@ export function HeroStats({ stats }: { stats: ProjectStats }) {
   }
 
   return (
-    <dl className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-center lg:justify-start">
+    <dl className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-4 dark:border-slate-800">
       {items.map((item) => (
-        <div key={item.label} className="flex flex-col gap-1">
-          <dt className="text-xs font-medium tracking-wide text-slate-500 uppercase">
+        <div key={item.label} className="flex items-baseline gap-1.5">
+          <dt className="text-sm text-slate-600 dark:text-slate-400">
             {item.label}
           </dt>
           <dd>
@@ -70,7 +70,7 @@ export function HeroStats({ stats }: { stats: ProjectStats }) {
               href={item.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-2 font-mono text-sm text-slate-300 transition hover:text-white"
+              className="flex items-center gap-1.5 font-mono text-sm text-slate-800 transition hover:text-violet-800 dark:text-slate-200 dark:hover:text-violet-300"
             >
               {item.dot && (
                 <span

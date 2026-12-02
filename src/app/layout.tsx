@@ -7,7 +7,6 @@ import clsx from 'clsx'
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
 import { site } from '@/lib/site'
-import { getProjectStats } from '@/lib/stats'
 
 import '@/styles/tailwind.css'
 
@@ -42,13 +41,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  let stats = await getProjectStats()
-
   return (
     <html
       lang="en"
@@ -57,7 +54,7 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full bg-white dark:bg-slate-900">
         <Providers>
-          <Layout stats={stats}>{children}</Layout>
+          <Layout>{children}</Layout>
         </Providers>
         {process.env.NODE_ENV === 'production' && (
           <Script id="microsoft-clarity" strategy="afterInteractive">

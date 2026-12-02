@@ -63,6 +63,27 @@ const nodes = {
       )
     },
   },
+  table: {
+    ...defaultNodes.table,
+    transform(node, config) {
+      return new Tag(
+        'div',
+        {
+          class: 'docs-table',
+          role: 'region',
+          'aria-label': 'Documentation table',
+          tabIndex: 0,
+        },
+        [
+          new Tag(
+            'table',
+            node.transformAttributes(config),
+            node.transformChildren(config),
+          ),
+        ],
+      )
+    },
+  },
   th: {
     ...defaultNodes.th,
     attributes: {

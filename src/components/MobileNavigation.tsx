@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Dialog, DialogPanel } from '@headlessui/react'
 
+import { EditionSwitcher } from '@/components/EditionSwitcher'
+import { getEdition } from '@/lib/navigation'
 import { Logomark } from '@/components/Logo'
 import { Navigation } from '@/components/Navigation'
 
@@ -50,6 +52,7 @@ function CloseOnNavigation({ close }: { close: () => void }) {
 }
 
 export function MobileNavigation() {
+  let edition = getEdition(usePathname())
   let [isOpen, setIsOpen] = useState(false)
   let close = useCallback(() => setIsOpen(false), [setIsOpen])
 
@@ -95,7 +98,12 @@ export function MobileNavigation() {
               <Logomark className="h-9 w-9" />
             </Link>
           </div>
-          <Navigation className="mt-5 px-1" onLinkClick={onLinkClick} />
+          <div className="mt-5">
+            <EditionSwitcher onLinkClick={onLinkClick} />
+          </div>
+          {edition && (
+            <Navigation className="mt-8 px-1" onLinkClick={onLinkClick} />
+          )}
         </DialogPanel>
       </Dialog>
     </>

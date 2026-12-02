@@ -1,6 +1,6 @@
 # Laravel Passwordless — documentation site
 
-Landing page and documentation for [torqie/laravel-passwordless](https://github.com/torqie/laravel-passwordless).
+Shared landing page and documentation for the Laravel PHP and Laravel Rust passwordless packages.
 
 Built on the [Tailwind Plus **Syntax**](https://tailwindcss.com/plus/templates/syntax) template — Next.js, Tailwind CSS, and Markdoc, with FlexSearch for the search index.
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Then open [http://localhost:3100](http://localhost:3100).
+Open the local URL printed by Next.js.
 
 ```bash
 npm run build   # production build
@@ -22,13 +22,13 @@ npm run lint    # eslint
 
 | Path | What |
 | ---- | ---- |
-| `src/app/page.md` | The landing page body (the hero above it is a component) |
-| `src/app/docs/*/page.md` | One directory per documentation page |
-| `src/lib/navigation.ts` | Sidebar structure — **add new pages here** |
-| `src/components/Hero.tsx` | Hero copy, buttons, and the code sample |
-| `src/lib/prism-languages.ts` | Registers PHP, Bash, INI, JSON and diff grammars |
+| `src/app/page.tsx` | Shared landing page and links to each package |
+| `src/app/php/` | PHP docs |
+| `src/app/rust/` | Rust docs |
+| `src/lib/navigation.ts` | Sidebar links and matching topics for the language switcher |
+| `src/components/Hero.tsx` | Landing page hero and interactive installation examples |
 
-Adding a page means creating `src/app/docs/<slug>/page.md` with `title` frontmatter and adding it to `navigation.ts`. Markdoc tags available in pages: `{% callout %}`, `{% quick-links %}` / `{% quick-link %}`, and `{% figure %}`.
+To add a page, create `src/app/<php-or-rust>/<slug>/page.md` with `title` frontmatter, add a metadata layout matching the neighboring pages, and add the route to `navigation.ts`. Next.js permanently redirects the original `/docs/*` URLs to `/php/*`. Markdoc pages support `{% callout %}`, `{% quick-links %}` / `{% quick-link %}`, and `{% figure %}`.
 
 ## Licence
 

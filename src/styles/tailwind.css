@@ -46,3 +46,28 @@
     display: none;
   }
 }
+
+[data-edition] {
+  --docs-accent: #6d28d9;
+}
+
+[data-edition='rust'] {
+  --docs-accent: #9a3412;
+}
+
+.dark [data-edition] {
+  --docs-accent: #c4b5fd;
+}
+
+.dark [data-edition='rust'] {
+  --docs-accent: #fdba74;
+}
+
+.docs-table {
+  @apply my-8 overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:outline-offset-2;
+  outline-color: var(--docs-accent);
+}
+
+.docs-table table {
+  @apply my-0;
+}

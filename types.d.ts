@@ -1,5 +1,7 @@
 import { type SearchOptions } from 'flexsearch'
 
+import { type Edition } from '@/lib/navigation'
+
 declare module '@/markdoc/search.mjs' {
   export type Result = {
     url: string
@@ -7,5 +9,9 @@ declare module '@/markdoc/search.mjs' {
     pageTitle?: string
   }
 
-  export function search(query: string, options?: SearchOptions): Array<Result>
+  export function search(
+    query: string,
+    options?: SearchOptions,
+    edition?: Edition,
+  ): Array<Result>
 }

@@ -11,7 +11,8 @@ const slugify = slugifyWithCounter()
 
 function toString(node) {
   let str =
-    node.type === 'text' && typeof node.attributes?.content === 'string'
+    (node.type === 'text' || node.type === 'code') &&
+    typeof node.attributes?.content === 'string'
       ? node.attributes.content
       : ''
   if ('children' in node) {
@@ -53,10 +54,12 @@ export default function withSearch(nextConfig = {}) {
             let pagesDir = path.resolve('./src/app')
             this.addContextDependency(pagesDir)
 
-            let files = glob.sync('**/page.md', { cwd: pagesDir })
+            let files = glob.sync(['php/**/page.md', 'rust/**/page.md'], {
+              cwd: pagesDir,
+            })
             let data = files.map((file) => {
-              let url =
-                file === 'page.md' ? '/' : `/${file.replace(/\/page\.md$/, '')}`
+              let url = `/${file.replace(/\/page\.md$/, '')}`
+              let edition = file.split('/')[0]
               let md = fs.readFileSync(path.join(pagesDir, file), 'utf8')
 
               let sections
@@ -74,7 +77,7 @@ export default function withSearch(nextConfig = {}) {
                 cache.set(file, [md, sections])
               }
 
-              return { url, sections }
+              return { url, edition, sections }
             })
 
             // When this file is imported within the application
@@ -82,35 +85,40 @@ export default function withSearch(nextConfig = {}) {
             return `
               import FlexSearch from 'flexsearch'
 
-              let sectionIndex = new FlexSearch.Document({
-                tokenize: 'full',
-                document: {
-                  id: 'url',
-                  index: 'content',
-                  store: ['title', 'pageTitle'],
-                },
-                context: {
-                  resolution: 9,
-                  depth: 2,
-                  bidirectional: true
-                }
-              })
+              function createIndex() {
+                return new FlexSearch.Document({
+                  tokenize: 'full',
+                  document: {
+                    id: 'url',
+                    index: 'content',
+                    store: ['title', 'pageTitle'],
+                  },
+                  context: {
+                    resolution: 9,
+                    depth: 2,
+                    bidirectional: true
+                  }
+                })
+              }
 
+              const indexes = { all: createIndex(), php: createIndex(), rust: createIndex() }
               let data = ${JSON.stringify(data)}
 
-              for (let { url, sections } of data) {
+              for (let { url, edition, sections } of data) {
                 for (let [title, hash, content] of sections) {
-                  sectionIndex.add({
+                  const record = {
                     url: url + (hash ? ('#' + hash) : ''),
                     title,
                     content: [title, ...content].join('\\n'),
                     pageTitle: hash ? sections[0][0] : undefined,
-                  })
+                  }
+                  indexes.all.add(record)
+                  indexes[edition].add(record)
                 }
               }
 
-              export function search(query, options = {}) {
-                let result = sectionIndex.search(query, {
+              export function search(query, options = {}, edition = 'all') {
+                let result = indexes[edition].search(query, {
                   ...options,
                   enrich: true,
                 })

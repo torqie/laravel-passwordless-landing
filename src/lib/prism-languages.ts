@@ -1,12 +1,12 @@
 import { Prism } from 'prism-react-renderer'
 
-// prism-react-renderer bundles a vendored Prism that has no PHP grammar, and
-// this is a PHP package's documentation. The prismjs grammars register
-// themselves onto the global Prism, so hand them ours before loading any.
+// The prismjs grammars register on the global Prism instance.
 ;(globalThis as unknown as { Prism: typeof Prism }).Prism = Prism
 
 require('prismjs/components/prism-markup-templating')
 require('prismjs/components/prism-php')
+require('prismjs/components/prism-rust')
+require('prismjs/components/prism-toml')
 require('prismjs/components/prism-bash')
 require('prismjs/components/prism-ini')
 require('prismjs/components/prism-json')

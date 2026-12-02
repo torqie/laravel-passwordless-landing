@@ -2,11 +2,12 @@
 
 import { usePathname } from 'next/navigation'
 
-import { navigation } from '@/lib/navigation'
+import { editions, getEdition, navigation } from '@/lib/navigation'
 
 export function DocsHeader({ title }: { title?: string }) {
   let pathname = usePathname()
-  let section = navigation.find((section) =>
+  let edition = getEdition(pathname) ?? 'php'
+  let section = navigation[edition].find((section) =>
     section.links.find((link) => link.href === pathname),
   )
 
@@ -15,10 +16,10 @@ export function DocsHeader({ title }: { title?: string }) {
   }
 
   return (
-    <header className="mb-9 space-y-1">
+    <header className="mb-8 space-y-2 border-b border-slate-200 pb-7 dark:border-slate-800">
       {section && (
-        <p className="font-display text-sm font-medium text-sky-500">
-          {section.title}
+        <p className="text-sm font-semibold text-(--docs-accent)">
+          {editions[edition].label} docs / {section.title}
         </p>
       )}
       {title && (
